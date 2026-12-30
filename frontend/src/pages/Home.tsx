@@ -122,7 +122,7 @@ function TopPicksCarousel({ slides }: { slides: ReadyTopPickSlide[] }) {
               {product?.name || slide.collection?.name || slide.title}
             </h3>
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/80 md:text-base">
-              {product ? (product.shortDescription || product.description) : (slide.description || slide.collection?.description)}
+              {slide.description || slide.collection?.description}
             </p>
             {!product && (
               <span className="mt-5 inline-flex items-center gap-2 border border-white/80 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-nova-950">
