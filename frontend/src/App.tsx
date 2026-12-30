@@ -43,7 +43,7 @@ function App() {
   const [siteContent,setSiteContent]=useState<SiteContent>(defaultSiteContent);
   const load=()=>{setError('');Promise.all([loadCatalogue(),api<Partial<SiteContent>|null>('/site-content')]).then(([,saved])=>{setSiteContent(mergeSiteContent(saved));setReady(true)}).catch(e=>setError(e.message))};
   useEffect(load,[]);
-  if(!ready)return <div className="min-h-screen flex flex-col items-center justify-center gap-5"><h1 className="text-3xl">NOVAÉ</h1><p role="status">{error||'Loading your store…'}</p>{error&&<button className="btn-primary" onClick={load}>Retry</button>}</div>;
+  if(!ready)return <div className="min-h-screen flex flex-col items-center justify-center gap-5"><h1 className="text-3xl">Abdul Akbar</h1><p role="status">{error||'Loading your store…'}</p>{error&&<button className="btn-primary" onClick={load}>Retry</button>}</div>;
   return (
     <SiteContentContext.Provider value={{ content: siteContent, setContent: setSiteContent }}>
       <ToastProvider>
