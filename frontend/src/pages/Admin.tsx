@@ -614,7 +614,7 @@ function SiteContentEditor({
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
-            {text('Homepage marquee (one phrase per line)', ['home', 'marquee'], true)}
+            <ContentTextField label="Homepage marquee (one phrase per line)" value={value.home.marquee.join('\n')} multiline onChange={(next) => set(['home', 'marquee'], next.split('\n'))} />
             {text('Categories eyebrow', ['home', 'categoriesEyebrow'])}
             {text('Categories heading', ['home', 'categoriesTitle'])}
             {text('Categories link label', ['home', 'categoriesAction'])}
