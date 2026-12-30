@@ -1,4 +1,4 @@
-import {Product} from '@/types';
+﻿import {Product} from '@/types';
 // src/pages/Shop.tsx
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -24,7 +24,7 @@ export default function Shop() {
     : undefined;
 
   const [filteredProducts,setFilteredProducts]=useState<Product[]>([]);
-  const [count,setCount]=useState(0);const [error,setError]=useState('');const [loading,setLoading]=useState(false);
+  const [count,setCount]=useState(0);const [error,setError]=useState('');const [loading,setLoading]=useState(true);
   const query=searchParams.toString();
   useEffect(()=>{let active=true;setLoading(true);setError('');fetchAllProducts(searchParams).then(r=>{if(active){setFilteredProducts(r.items);setCount(r.count)}}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[query]);
   const changeParam=(key:string,value:string)=>{const next=new URLSearchParams(searchParams);next.set(key,value);if(key!=='page')next.delete('page');setSearchParams(next)};
@@ -52,8 +52,8 @@ export default function Shop() {
       const col = collections.find((c) => c.id === collection);
       return col?.description || '';
     }
-    return `${count} products`;
-  }, [category, collection, count, selectedCategory]);
+    return loading ? '' : `${count} products`;
+  }, [category, collection, count, selectedCategory, loading]);
 
   return (
     <div className="bg-white min-h-screen">
@@ -112,7 +112,7 @@ export default function Shop() {
       {loading&&<p className="section-padding" role="status">Loading products…</p>}{error&&<p role="alert" className="section-padding text-red-700">{error}</p>}
       {/* Product grid */}
       <div className="section-padding pb-24">
-        {filteredProducts.length === 0 ? (
+        {loading && filteredProducts.length === 0 ? null : filteredProducts.length === 0 ? (
           <div className="text-center py-24">
             <p className="text-lg text-nova-400 mb-4">{content.pages.shop.emptyTitle}</p>
             <Link
