@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+﻿import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSiteContent } from '@/context/SiteContentContext';
 
@@ -86,7 +86,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} NADDEM AHMAD. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ABDUL AKBAR. All rights reserved.</p>
         </div>
       </div>
     </footer>
