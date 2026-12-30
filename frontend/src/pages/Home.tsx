@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, type TouchEvent } from 'react';
+﻿import { useRef, useState, useEffect, type TouchEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -260,22 +260,6 @@ export default function Home() {
               />
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => setActiveHeroSlide((current) => (current + heroSlides.length - 1) % heroSlides.length)}
-            aria-label="Previous hero slide"
-            className="w-10 h-10 border border-white/50 text-white flex items-center justify-center hover:bg-white hover:text-nova-950 transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveHeroSlide((current) => (current + 1) % heroSlides.length)}
-            aria-label="Next hero slide"
-            className="w-10 h-10 border border-white/50 text-white flex items-center justify-center hover:bg-white hover:text-nova-950 transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
         </div>
 
         {/* Scroll indicator */}
