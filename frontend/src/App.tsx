@@ -1,7 +1,7 @@
-import {loadCatalogue} from '@/data/products';
+﻿import {loadCatalogue} from '@/data/products';
 import Admin from '@/pages/Admin';
-import { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { useState, useEffect, useLayoutEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { ToastProvider } from '@/context/ToastContext';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
@@ -28,6 +28,12 @@ import { api } from '@/lib/api';
 
 // Inside your Routes:
 
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [pathname, search]);
+  return null;
+}
+
 function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -46,6 +52,7 @@ function App() {
             <div className="min-h-screen flex flex-col bg-nova-50">
               <Header onSearchOpen={() => setIsSearchOpen(true)} onCartOpen={() => setIsCartOpen(true)} />
               <main className="flex-1">
+                <ScrollToTop />
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/shop" element={<Shop />} />
