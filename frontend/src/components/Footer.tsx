@@ -61,7 +61,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-4">
               {content.contact.supportEmail && (
                 <li>
-                  <a href={`mailto:${content.contact.supportEmail}`} className={linkClass}>
+                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${content.contact.supportEmail}`} target="_blank" rel="noreferrer" className={linkClass}>
                     <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{content.contact.supportEmail}</span>
                   </a>
